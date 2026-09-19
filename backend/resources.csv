@@ -1,0 +1,121 @@
+Resource_ID,Resource_Name,Resource_Type,Department,Capacity,Location,Facilities,Source_URL,Source_Section
+CAMP-001,Classrooms,CLASSROOM,Campus,95 classrooms,Not specified,LCD projectors,https://cvr.ac.in/home4/index.php,Campus
+CAMP-002,Laboratories,LAB,Campus,120 labs,Not specified,LCD projectors; UPS; continuous power backup from captive generators (>500 kVA),https://cvr.ac.in/home4/index.php,Campus
+CAMP-003,Conference Rooms,CONFERENCE_ROOM,Campus,Not specified,Not specified,Air-conditioned,https://cvr.ac.in/home4/index.php,Campus
+CAMP-004,Auditorium,AUDITORIUM,Campus,1500,Not specified,Fully air-conditioned; WiFi; 4 high-powered LCD projectors,https://cvr.ac.in/home4/index.php,Campus
+CAMP-005,Outdoor Sports Facilities,SPORTS_FACILITY,Campus,Not specified,Not specified,Extensive outdoor sports facilities,https://cvr.ac.in/home4/index.php,Campus
+CIV-001,Computer Aided Building Drawing Lab,LAB,Civil,Not specified,Not specified,Not specified,CVR Civil Engineering source,Civil Labs
+CIV-002,Structural Detailing Lab,LAB,Civil,Not specified,Not specified,Not specified,CVR Civil Engineering source,Civil Labs
+CIV-003,Geographic Information Systems Lab,LAB,Civil,Not specified,Not specified,Not specified,CVR Civil Engineering source,Civil Labs
+CIV-004,Computer applications in Finite Element Methods Lab,LAB,Civil,Not specified,Not specified,Not specified,CVR Civil Engineering source,Civil Labs
+CIV-005,Advanced Concrete Technology Lab,LAB,Civil,Not specified,Not specified,Compression Testing Machine (2000kN); Accelerated Curing Tank; Concrete Permeability; Self-Compacting Concrete; Rapid Curing Vacuum Chamber; Heat of Hydration; Air Entrainment Meter; Autoclave; Concrete Penetrometer; Vicat; Le-Chatelier; Hot Air Oven,CVR Civil Engineering source,Civil Labs / Advanced Concrete Technology
+CIV-006,Structural Engineering Lab,LAB,Civil,Not specified,Not specified,Computerized Load Frame; Accelerated Corrosion Test Apparatus; High Temperature Furnace; Rebound Hammer; Ultra-Pulse Velocity Apparatus,CVR Civil Engineering source,Civil Labs / Structural Engineering
+CIV-007,Numerical Methods in Structural Engineering Lab,LAB,Civil,Not specified,Not specified,Not specified,CVR Civil Engineering source,Civil Labs
+CIV-008,Highway Materials Testing Lab,LAB,Civil,Not specified,Not specified,Los Angeles Abrasion; Deval’s Attrition; Marshall Stability; Bitumen Ductility; Centrifuge Extractor; Bitumen Penetration; Softening Point; Flash and Fire Point; Aggregate Impact; Aggregate Crushing; Speed Radar Gun; Density Basket; Length/Thickness Gauge; Pycnometer; Water Bath; Hot Air Oven,CVR Civil Engineering source,Civil Labs / Highway Materials Testing
+CIV-009,Cement & Concrete Lab,LAB,Civil,Not specified,Not specified,Computerised Compression Testing Machine (3000 kN); Compaction Factor; Consistometer; Blaines Air Permeability; Le-Chatelier; Vicat; Bulk Density; Cement Mortar Mixing; Cement Mortar Vibrating; Sieve Shaker; Slump Cone; Concrete Mixer; Vibrating Table,CVR Civil Engineering source,Civil Labs / Cement & Concrete
+CIV-010,Strength of materials Lab,LAB,Civil,Not specified,Not specified,Digital Strain Indicator; Impact Testing Machine; Universal Testing Machine; Torsion Testing Machine; Compression Testing Machine; Brinell & Rockwell Hardness Testing Machine; Deflection of Beams Apparatus,CVR Civil Engineering source,Civil Labs / Strength of Materials
+CIV-011,Soil Mechanics Lab,LAB,Civil,Not specified,Not specified,Atterberg Limits; Triaxial Shear; Direct Shear; Automatic Compactor; Consolidation; CBR; Permeability; SPT; UCC; Proctor Compaction; Field Density; Hydrometer Analysis; Specific Gravity of Soil; Sieve Shaker; Ovens,CVR Civil Engineering source,Civil Labs / Soil Mechanics
+CIV-012,Environmental Engineering Lab,LAB,Civil,Not specified,Not specified,UV-Visible Spectrophotometer; Turbidity Meter; pH Meters; Magnetic Stirrer; Conductivity Meter; Jar Test; DO Analyzer; Distilled water still; BOD Incubator; Hot Air Oven; COD Digester,CVR Civil Engineering source,Civil Labs / Environmental Engineering
+CIV-013,Hydraulics & Hydraulic Machines Lab,LAB,Civil,Not specified,Not specified,Pelton Turbine; Francis Turbine; Orificemeter/Venturimeter; Reciprocating/Centrifugal/Multistage Pump; Bernoulli Apparatus; Metacentric Height; Open Channel Flow; Impact of Jet on Vanes; Pipe Friction; Loss of Head in Pipes; Orifice/Mouth Piece; Hydraulic Jump; Rectangular & V-Notch,CVR Civil Engineering source,Civil Labs / Fluid Mechanics & Hydraulic Machines
+CIV-014,Surveying Lab,LAB,Civil,Not specified,Not specified,Total Stations; GPS; Theodolites; Plane Tables; Tacheometers; Auto Levels; Compasses; Digital Planimeter; Optical Squares,CVR Civil Engineering source,Civil Labs / Survey Laboratory
+CIV-015,Engineering Geology Lab,LAB,Civil,Not specified,Not specified,Minerals; Geological Models; Rocks; Geological Maps,CVR Civil Engineering source,Civil Labs / Engineering Geology
+CIV-016,Computer Aided Drafting Lab,LAB,Civil,Not specified,Not specified,Auto CAD; ETABS; STADD Pro,CVR Civil Engineering source,Civil Labs / Computer Aided Drafting
+CSE-001,CSE B.Tech Computer Labs,LAB,CSE,40 labs; 30 systems per lab,Not specified,High-end systems; LCD projectors; WiFi routers; laser printer/scanners; Microsoft/Oracle/Linux software,CVR CSE source,CSE Labs
+CSE-002,CSE M.Tech Computer Lab,LAB,CSE,1 lab,Not specified,High-end systems; LCD projectors; WiFi routers; laser printer/scanners; Microsoft/Oracle/Linux software,CVR CSE source,CSE Labs
+CSE-003,CSE Seminar Hall,SEMINAR_HALL,CSE,Not specified,Not specified,NMEICT remote center requirements,CVR CSE source,Other Facilities
+CSE-004,CSE Conference Room,CONFERENCE_ROOM,CSE,Not specified,Not specified,Conference facilities,CVR CSE source,Other Facilities
+CSE-005,CSE Department Library,LIBRARY,CSE,Not specified,Not specified,Department Library,CVR CSE source,Other Facilities
+AIML-001,CSE (AI & ML) B.Tech Labs,LAB,CSE (AI & ML),8 labs,Not specified,Acer/Lenovo dual core and i3/i5 desktops; LCD projectors; HP LaserJet printers; EC2/Azure cloud access; Microsoft/Oracle/Linux software,CVR CSE (AI & ML) source,Labs
+DS-001,CSE (Data Science) B.Tech Labs,LAB,CSE (Data Science),8 labs,Not specified,Acer/Lenovo dual core and i3/i5 desktops; LCD projectors; HP LaserJet printers; EC2/Azure cloud access; Microsoft/Oracle/Linux software,CVR CSE (Data Science) source,Labs
+CYBER-001,CSE (Cyber Security) B.Tech Labs,LAB,CSE (Cyber Security),6 labs,Not specified,Acer/Lenovo dual core and i3/i5 desktops; LCD projectors; HP LaserJet printers; EC2/Azure cloud access; Microsoft/Oracle/Linux software,CVR CSE (Cyber Security) source,Labs
+ECE-001,Electronic Circuits Lab – I,LAB,ECE,Not specified,Not specified,ECE laboratory equipment,CVR ECE source,UG Labs
+ECE-002,Basic Simulation lab,LAB,ECE,Not specified,Not specified,MATLAB; MULTISIM 14.0,CVR ECE source,UG Labs
+ECE-003,Electronic Circuits Lab – II,LAB,ECE,Not specified,Not specified,ECE laboratory equipment,CVR ECE source,UG Labs
+ECE-004,Digital Logic Design Lab,LAB,ECE,Not specified,Not specified,Digital lab trainer; IC tester,CVR ECE source,UG Labs
+ECE-005,Linear IC Applications Lab,LAB,ECE,Not specified,Not specified,Amplifiers; oscillators; standard ECE equipment,CVR ECE source,UG Labs
+ECE-006,Analog Communications Lab,LAB,ECE,Not specified,Not specified,Modulation/demodulation kits; standard ECE equipment,CVR ECE source,UG Labs
+ECE-007,Digital Communications Lab,LAB,ECE,Not specified,Not specified,Digital communication equipment; standard ECE equipment,CVR ECE source,UG Labs
+ECE-008,Digital Signal Processing Lab,LAB,ECE,Not specified,Not specified,DSP processor kits,CVR ECE source,UG Labs
+ECE-009,Microcontrollers Lab,LAB,ECE,Not specified,Not specified,8051; Arduino; Raspberry Pi; microcontroller kits,CVR ECE source,UG Labs
+ECE-010,Microwave Engineering Lab,LAB,ECE,Not specified,Not specified,Microwave benches; VNA,CVR ECE source,UG Labs
+ECE-011,VLSI System Design lab,LAB,ECE,Not specified,Not specified,FPGA Spartan-3; Xilinx ISE; Cadence,CVR ECE source,UG Labs
+ECE-012,Research Centre,RESEARCH_LAB,ECE,Not specified,Not specified,Research equipment and computing facilities,CVR ECE source,UG Labs
+ECE-013,Design lab,LAB,ECE,Not specified,Not specified,ECE design equipment,CVR ECE source,UG Labs
+ECE-014,Project Lab,LAB,ECE,Not specified,Not specified,Computers and ECE project equipment,CVR ECE source,UG Labs
+ECE-015,RTL Simulation and Synthesis with PLDs Lab,LAB,ECE,Not specified,Not specified,Xilinx tools; PLD equipment,CVR ECE source,PG Labs
+ECE-016,VLSI Physical Design Lab,LAB,ECE,Not specified,Not specified,Cadence; VLSI design tools,CVR ECE source,PG Labs
+ECE-017,Analog and Digital CMOS VLSI Design Lab,LAB,ECE,Not specified,Not specified,Cadence; CMOS VLSI tools,CVR ECE source,PG Labs
+ECE-018,VLSI Design Verification and Testing Lab,LAB,ECE,Not specified,Not specified,VLSI verification/testing tools,CVR ECE source,PG Labs
+ECE-019,Embedded programming Lab,LAB,ECE,Not specified,Not specified,8051 IDE; KEIL; embedded programming equipment,CVR ECE source,PG Labs
+ECE-020,Operating systems Lab,LAB,ECE,Not specified,Not specified,Computer systems; operating systems software,CVR ECE source,PG Labs
+ECE-021,Programmable SOC Lab,LAB,ECE,Not specified,Not specified,Programmable SoC equipment,CVR ECE source,PG Labs
+ECE-022,Advanced Microcontroller Lab,LAB,ECE,Not specified,Not specified,Advanced microcontroller equipment,CVR ECE source,PG Labs
+ECE-023,Department Library,LIBRARY,ECE,Not specified,Not specified,Department Library,CVR ECE source,Other Facilities
+ECE-024,Computer Centre,COMPUTER_CENTRE,ECE,Not specified,Not specified,Computing facilities,CVR ECE source,Other Facilities
+ECE-025,Seminar Hall,SEMINAR_HALL,ECE,Not specified,Not specified,Seminar facilities,CVR ECE source,Other Facilities
+ECE-026,Conference Room,CONFERENCE_ROOM,ECE,Not specified,Not specified,Conference facilities,CVR ECE source,Other Facilities
+EEE-001,Electrical Machines Lab,LAB,EEE,Not specified,Not specified,Electrical machines equipment,CVR EEE source,UG Labs
+EEE-002,Electrical Measurements and Sensors Lab,LAB,EEE,Not specified,Not specified,Measurement and sensor equipment,CVR EEE source,UG Labs
+EEE-003,Design of Electrical Systems using CAD Software,LAB,EEE,Not specified,Not specified,AutoCAD Electrical 2022,CVR EEE source,UG Labs
+EEE-004,Control Systems Lab,LAB,EEE,Not specified,Not specified,Control systems equipment,CVR EEE source,UG Labs
+EEE-005,Digital Electronics Lab,LAB,EEE,Not specified,Not specified,Digital electronics equipment,CVR EEE source,UG Labs
+EEE-006,PCB Design Laboratory,LAB,EEE,Not specified,Not specified,PCB design equipment; Proteus,CVR EEE source,UG Labs
+EEE-007,Electrical Circuits Lab,LAB,EEE,Not specified,Not specified,Electrical circuits equipment,CVR EEE source,UG Labs
+EEE-008,Microprocessors and Microcontrollers Lab,LAB,EEE,Not specified,Not specified,Microprocessor/microcontroller equipment; MASM; KEIL IDE,CVR EEE source,UG Labs
+EEE-009,Power Electronics Lab,LAB,EEE,Not specified,Not specified,Power electronics equipment,CVR EEE source,UG Labs
+EEE-010,Internet of Things Lab,LAB,EEE,Not specified,Not specified,IoT equipment; Arduino Software,CVR EEE source,UG Labs
+EEE-011,Power Semiconductor Drives Lab,LAB,EEE,Not specified,Not specified,Power semiconductor drives equipment,CVR EEE source,UG Labs
+EEE-012,Power Systems Lab,LAB,EEE,Not specified,Not specified,Power systems equipment; PSCAD; MATLAB/Simulink,CVR EEE source,UG Labs
+EEE-013,Electrical Engineering (Service) Lab,LAB,EEE,Not specified,Not specified,Electrical engineering service equipment,CVR EEE source,UG Labs
+EEE-014,Computer Aided Design Lab,LAB,EEE,Not specified,Not specified,CAD facilities; AutoCAD Electrical 2022,CVR EEE source,UG Labs
+EEE-015,Research Lab,RESEARCH_LAB,EEE,Not specified,Not specified,Research equipment,CVR EEE source,UG Labs
+EEE-016,Project Lab,LAB,EEE,Not specified,Not specified,Project equipment,CVR EEE source,UG Labs
+EEE-017,Power Systems Computaion Lab - I,LAB,EEE,Not specified,Not specified,Power systems computation facilities,CVR EEE source,PG Labs
+EEE-018,Power Systems Computaion Lab - II,LAB,EEE,Not specified,Not specified,Power systems computation facilities,CVR EEE source,PG Labs
+EEE-019,Power System Protection Lab,LAB,EEE,Not specified,Not specified,Power system protection equipment,CVR EEE source,PG Labs
+EEE-020,Advanced Power Systems Lab,LAB,EEE,Not specified,Not specified,Advanced power systems equipment,CVR EEE source,PG Labs
+EEE-021,Computer Centre,COMPUTER_CENTRE,EEE,Not specified,Not specified,Computing facilities,CVR EEE source,Other Facilities
+EEE-022,Department Library,LIBRARY,EEE,Not specified,Not specified,Department Library,CVR EEE source,Other Facilities
+EEE-023,Seminar Hall,SEMINAR_HALL,EEE,Not specified,Not specified,Seminar facilities,CVR EEE source,Other Facilities
+EIE-001,Transducers & Instrumentation Lab-1,LAB,EIE,Not specified,Not specified,Transducers and instrumentation equipment,CVR EIE source,Labs
+EIE-002,Transducers & Instrumentation Lab-2,LAB,EIE,Not specified,Not specified,Transducers and instrumentation equipment,CVR EIE source,Labs
+EIE-003,Industrial Instrumentation Lab,LAB,EIE,Not specified,Not specified,Industrial instrumentation equipment,CVR EIE source,Labs
+EIE-004,Process Control Instrumentation Lab,LAB,EIE,Not specified,Not specified,Process control trainers; control valve; flow/level/temp stations,CVR EIE source,Labs
+EIE-005,Analytical Instrumentation Lab,LAB,EIE,Not specified,Not specified,UV-VIS; bomb calorimeter; flame photometer; gas analyzers,CVR EIE source,Labs
+EIE-006,Virtual Instrumentation Lab,LAB,EIE,Not specified,Not specified,NI LabVIEW; DAQ with Compact Field Point,CVR EIE source,Labs
+EIE-007,Measurements and Control Systems Lab,LAB,EIE,Not specified,Not specified,Measurement and control systems equipment,CVR EIE source,Labs
+EIE-008,Design Lab (Industrial Automation Lab),LAB,EIE,Not specified,Not specified,Allen Bradley MicroLogix 1200 PLC; Mitsubishi FA training; motor setup,CVR EIE source,Labs
+EIE-009,Research Lab,RESEARCH_LAB,EIE,Not specified,Not specified,Robot Training Setup; SCADA license; FX-5U PLC training; Mitsubishi FA training,CVR EIE source,Labs
+EIE-010,Projects Lab,LAB,EIE,Not specified,Not specified,Project equipment,CVR EIE source,Labs
+EIE-011,Computer Center,COMPUTER_CENTRE,EIE,Not specified,Not specified,Computing facilities,CVR EIE source,Labs/Facilities
+EIE-012,Advanced Process Control Instrumentation Lab (MODROBS),LAB,EIE,Not specified,Not specified,Advanced process control instrumentation equipment,CVR EIE source,Labs
+EIE-013,Department Library,LIBRARY,EIE,Not specified,Not specified,Department Library,CVR EIE source,Other Facilities
+EIE-014,Seminar Hall,SEMINAR_HALL,EIE,Not specified,Not specified,LCD projector; microphone; speakers,CVR EIE source,Other Facilities
+EIE-015,Conference Room,CONFERENCE_ROOM,EIE,Not specified,Not specified,Conference facilities,CVR EIE source,Other Facilities
+HS-001,English Language and Communication skill (ELCS) Laboratories,LAB,H&S,Not specified,Not specified,K-VAN (CALL+ICS); English Grammar in Use; Libre Office; Cambridge dictionaries,CVR H&S source,Labs
+HS-002,Physics Laboratories,LAB,H&S,Not specified,Not specified,Spectrometers; Travelling microscopes; Hall effect setup; four-probe resistance measurement; dielectric constant vs temperature; hysteresis loop tracer; PN/LCR/RC circuits; Stewart/Gee galvanometer; compound pendulum,CVR H&S source,Labs
+HS-003,Chemistry Laboratories,LAB,H&S,Not specified,Not specified,Digital conductivity meter; digital potentiometer; Redwood viscometer; digital calorimeter; water distillation; hot air oven; UV chamber,CVR H&S source,Labs
+HS-004,Centre for Nanotechnology Materials Research Laboratory,RESEARCH_LAB,H&S,Not specified,Not specified,Ultrasonic probe sonicator; ultrasonic cleaners; vacuum pump/chamber; magnetic stirrers; digital balance; muffle furnaces; pellet press; 6.5 digit multimeter; autoclave reactor,CVR H&S source,Labs
+HS-005,Department Library,LIBRARY,H&S,Not specified,Not specified,Department Library,CVR H&S source,Other Facilities
+IT-001,IT Lab I & II,LAB,IT,70 workstations,Not specified,Lenovo ThinkCentre Neo 50T i5 & 13th Gen; DDR4 16GB; 512GB SSD; printer; 5 D-Link switches; 20KVA UPS; AC; projector; Windows 10; LibreOffice; Java 1.7; Tomcat 7; NetBeans 8; Eclipse Kepler; Notepad++ 6.8.8,CVR IT source,IT Lab I & II
+IT-002,IT Lab III & IV,LAB,IT,69 workstations,Not specified,Intel Pentium Gold G7400 3.70GHz; 8GB RAM; 500GB SSD; printer; switches; 20KVA UPS; AC; projector; Ubuntu; Windows 10; LibreOffice; Java; Tomcat; Eclipse; Notepad++; MySQL; .NET,CVR IT source,IT Lab III & IV
+IT-003,IT Lab V & VI,LAB,IT,70 workstations,Not specified,Pentium Dual Core G3240; 8GB DDR3; 500GB SATA HDD; printer; switches; 20KVA UPS; AC; projector; Windows 10; LibreOffice; Java; Tomcat; NetBeans; Eclipse; Rational Rose; Notepad++; ADT,CVR IT source,IT Lab V & VI
+IT-004,IT Lab VII & VIII,LAB,IT,70 workstations,Not specified,Pentium Gold G7400 3.70GHz; 8GB; 500GB SSD; printer; switches; UPS; AC; projector; Windows 10; Ubuntu; LibreOffice; VirtualBox; Python 3.11.2; PyCharm; WordPress; XAMPP; Visual Studio,CVR IT source,IT Lab VII & VIII
+IT-005,IT Lab IX,LAB,IT,48 workstations,Not specified,G3240 6th Gen; 8GB DDR4; 1TB HDD; printer; switches; 20KVA UPS; projector; Windows 10; LibreOffice; Java; Tomcat; NetBeans; Eclipse; ADT,CVR IT source,IT Lab IX
+IT-006,IT Lab X,LAB,IT,20 workstations,Not specified,G3240; 8GB DDR4; 1TB HDD; printer; switch; UPS; projector; Windows 10; LibreOffice; Java; Tomcat; NetBeans; Eclipse; Spark; Notepad++; ADT,CVR IT source,IT Lab X
+IT-007,IT Lab XI,LAB,IT,Not specified,Not specified,Pentium G4400 3.30GHz; 4GB RAM; 1TB HDD; printer; switches; UPS; projector; Windows 10; Ubuntu 20.04.3; LibreOffice; Java; Tomcat; NetBeans; Eclipse; Spark; Notepad++; ADT,CVR IT source,IT Lab XI
+IT-008,IT Department Library,LIBRARY,IT,Not specified,Not specified,Department Library,CVR IT source,Other Facilities
+IT-009,IT Seminar Hall,SEMINAR_HALL,IT,Not specified,Not specified,Seminar facilities,CVR IT source,Other Facilities
+IT-010,IT Conference Room,CONFERENCE_ROOM,IT,Not specified,Not specified,Conference facilities,CVR IT source,Other Facilities
+MECH-001,"Modelling, Manufacturing, Simulation & CNC Lab",LAB,Mechanical,Not specified,Not specified,CNC Lathe; CNC Vertical Milling; Mastercam; PTC Creo,CVR Mechanical source,Labs & Workshops
+MECH-002,Computer Aided Engineering Analysis Lab,LAB,Mechanical,Not specified,Not specified,Ansys 17.3; engineering analysis facilities,CVR Mechanical source,Labs & Workshops
+MECH-003,Computer Aided Machine Drawing Lab,LAB,Mechanical,Not specified,Not specified,AutoCAD Education; PTC Creo,CVR Mechanical source,Labs & Workshops
+MECH-004,Production Drawing Practice Through Auto CAD,LAB,Mechanical,Not specified,Not specified,AutoCAD Education,CVR Mechanical source,Labs & Workshops
+MECH-005,Machine Tools Lab,LAB,Mechanical,Not specified,Not specified,Drilling; precision/capstan lathes; cylindrical grinding; tool/cutter grinder; tool dynamometers,CVR Mechanical source,Labs & Workshops
+MECH-006,I.C Engines Lab,LAB,Mechanical,Not specified,Not specified,Exhaust gas analyzer; IC engine laboratory equipment,CVR Mechanical source,Labs & Workshops
+MECH-007,Manufacturing Processes Lab,LAB,Mechanical,Not specified,Not specified,TIG welding; hydraulic press; plasma arc welding/cutting; injection/blow molding,CVR Mechanical source,Labs & Workshops
+MECH-008,Strenght of Materials Lab,LAB,Mechanical,Not specified,Not specified,Compression/torsion/impact/universal testing; Brinell/Rockwell hardness,CVR Mechanical source,Labs & Workshops
+MECH-009,Metallurgy and Material Science Lab,LAB,Mechanical,Not specified,Not specified,Metallurgy and material science equipment,CVR Mechanical source,Labs & Workshops
+MECH-010,Metrology Lab,LAB,Mechanical,Not specified,Not specified,Metrology equipment,CVR Mechanical source,Labs & Workshops
+MECH-011,Heat Transfer Lab,LAB,Mechanical,Not specified,Not specified,Heat transfer laboratory equipment,CVR Mechanical source,Labs & Workshops
+MECH-012,Engineering Workshop,WORKSHOP,Mechanical,Not specified,Not specified,Workshop facilities,CVR Mechanical source,Labs & Workshops

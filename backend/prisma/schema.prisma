@@ -1,0 +1,131 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+  
+}
+
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+enum Role {
+  STUDENT
+  FACULTY
+  ADMIN
+}
+
+enum BookingStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CANCELLED
+}
+
+enum ResourceType {
+  SEMINAR_HALL
+  LAB
+  AUDITORIUM
+  SPORTS_FACILITY
+  EQUIPMENT
+  MEETING_ROOM
+  CLASSROOM
+  LIBRARY
+  COMPUTER_CENTRE
+  RESEARCH_LAB
+  WORKSHOP
+  CONFERENCE_ROOM
+}
+
+model User {
+  id            String    @id @default(uuid())
+  name          String
+  email         String    @unique
+  password      String
+  role          Role      @default(STUDENT)
+  createdAt     DateTime  @default(now())
+
+  bookings      Booking[]      @relation("UserBookings")
+  approvals     Approval[]     @relation("ApprovedByUser")
+  waitlists     Waitlist[]
+  notifications Notification[]
+}
+
+model Resource {
+  id          String       @id @default(uuid())
+  name        String
+  type        ResourceType
+  department  String?
+  roomNo      String?
+  capacity    Int?
+  location    String?
+  features    String[]
+  createdAt   DateTime     @default(now())
+
+  bookings    Booking[]
+  waitlists   Waitlist[]
+}
+
+enum Importance {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+model Booking {
+  id          String        @id @default(uuid())
+  resourceId  String
+  userId      String
+  startTime   DateTime
+  endTime     DateTime
+  attendees   Int
+  purpose     String
+  importance  Importance    @default(MEDIUM)
+  status      BookingStatus @default(PENDING)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  resource    Resource      @relation(fields: [resourceId], references: [id])
+  user        User          @relation("UserBookings", fields: [userId], references: [id])
+  approval    Approval?
+}
+
+model Approval {
+  id          String    @id @default(uuid())
+  bookingId   String    @unique
+  approvedById String?
+  decision    BookingStatus
+  comment     String?
+  decidedAt   DateTime  @default(now())
+
+  booking     Booking   @relation(fields: [bookingId], references: [id])
+  approvedBy  User?     @relation("ApprovedByUser", fields: [approvedById], references: [id])
+}
+
+model Waitlist {
+  id             String   @id @default(uuid())
+  resourceId     String
+  userId         String
+  requestedStart DateTime
+  requestedEnd   DateTime
+  position       Int
+  createdAt      DateTime @default(now())
+
+  resource       Resource @relation(fields: [resourceId], references: [id])
+  user           User     @relation(fields: [userId], references: [id])
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String
+  message   String
+  type      String   // e.g. "APPROVAL", "CONFLICT", "ALTERNATIVE", "CANCELLATION"
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id])
+}
