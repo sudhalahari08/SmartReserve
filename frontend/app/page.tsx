@@ -1,9 +1,21 @@
+
 "use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
 const API_URL = "http://localhost:5000/api";
+
+const departments = [
+  "CSE",
+  "IT",
+  "ECE",
+  "EEE",
+  "CIVIL",
+  "MECHANICAL",
+  "AIML",
+  "DS"
+];
 
 export default function Home() {
   const router = useRouter();
@@ -14,6 +26,7 @@ export default function Home() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [role, setRole] = useState("STUDENT");
+  const [department, setDepartment] = useState("CSE");
 
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -32,21 +45,22 @@ export default function Home() {
       const body = isLogin
         ? {
             email,
-            password,
+            password
           }
         : {
             name,
             email,
             password,
             role,
+            department
           };
 
       const response = await fetch(endpoint, {
         method: "POST",
         headers: {
-          "Content-Type": "application/json",
+          "Content-Type": "application/json"
         },
-        body: JSON.stringify(body),
+        body: JSON.stringify(body)
       });
 
       const data = await response.json();
@@ -71,6 +85,7 @@ export default function Home() {
         setEmail("");
         setPassword("");
         setRole("STUDENT");
+        setDepartment("CSE");
         setError("");
       }
     } catch (err: any) {
@@ -83,17 +98,13 @@ export default function Home() {
   return (
     <main className="login-page min-h-screen bg-[#F4F6FB] flex items-center justify-center px-5 py-10 relative overflow-hidden">
 
-      {/* Background decoration */}
       <div className="absolute top-[-180px] left-[-150px] w-[420px] h-[420px] rounded-full bg-indigo-200/30 blur-3xl pointer-events-none" />
 
       <div className="absolute bottom-[-200px] right-[-140px] w-[500px] h-[500px] rounded-full bg-violet-200/30 blur-3xl pointer-events-none" />
 
-      {/* Main login area */}
       <div className="relative z-10 w-full max-w-[430px]">
 
-        {/* Logo and title */}
         <div className="text-center mb-7">
-
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-600 via-indigo-600 to-violet-600 shadow-[0_12px_30px_rgba(79,70,229,0.25)]">
             <span className="text-white text-xl font-bold tracking-tight">
               SR
@@ -107,13 +118,10 @@ export default function Home() {
           <p className="mt-2 text-[15px] text-[#737C90]">
             Intelligent campus resource management
           </p>
-
         </div>
 
-        {/* Login card */}
         <div className="bg-white rounded-[28px] border border-[#E3E7EF] shadow-[0_25px_80px_rgba(27,39,67,0.12)] p-7 sm:p-9">
 
-          {/* Login / Signup tabs */}
           <div className="flex items-center gap-1 p-1.5 bg-[#F1F3F8] rounded-2xl">
 
             <button
@@ -148,9 +156,7 @@ export default function Home() {
 
           </div>
 
-          {/* Heading */}
           <div className="mt-8 mb-7">
-
             <h2 className="text-[25px] font-bold tracking-tight text-[#182033]">
               {isLogin
                 ? "Welcome back"
@@ -162,16 +168,13 @@ export default function Home() {
                 ? "Sign in to manage your campus reservations."
                 : "Create an account to access SmartReserve."}
             </p>
-
           </div>
 
-          {/* Form */}
           <form
             onSubmit={handleSubmit}
             className="space-y-5"
           >
 
-            {/* Name */}
             {!isLogin && (
               <div>
                 <label className="block text-sm font-semibold text-[#354052] mb-2">
@@ -181,9 +184,7 @@ export default function Home() {
                 <input
                   type="text"
                   value={name}
-                  onChange={(e) =>
-                    setName(e.target.value)
-                  }
+                  onChange={(e) => setName(e.target.value)}
                   required
                   placeholder="Enter your full name"
                   className="login-input w-full h-[52px] px-4 rounded-xl border border-[#D9DEE8] bg-[#FAFBFD] text-[15px] text-[#182033] placeholder:text-[#9AA3B4] focus:outline-none"
@@ -191,7 +192,6 @@ export default function Home() {
               </div>
             )}
 
-            {/* Email */}
             <div>
               <label className="block text-sm font-semibold text-[#354052] mb-2">
                 Email
@@ -200,19 +200,15 @@ export default function Home() {
               <input
                 type="email"
                 value={email}
-                onChange={(e) =>
-                  setEmail(e.target.value)
-                }
+                onChange={(e) => setEmail(e.target.value)}
                 required
                 placeholder="you@college.edu"
                 className="login-input w-full h-[52px] px-4 rounded-xl border border-[#D9DEE8] bg-[#FAFBFD] text-[15px] text-[#182033] placeholder:text-[#9AA3B4] focus:outline-none"
               />
             </div>
 
-            {/* Password */}
             <div>
               <div className="flex items-center justify-between mb-2">
-
                 <label className="text-sm font-semibold text-[#354052]">
                   Password
                 </label>
@@ -222,47 +218,58 @@ export default function Home() {
                     Secure access
                   </span>
                 )}
-
               </div>
 
               <input
                 type="password"
                 value={password}
-                onChange={(e) =>
-                  setPassword(e.target.value)
-                }
+                onChange={(e) => setPassword(e.target.value)}
                 required
                 placeholder="Enter your password"
                 className="login-input w-full h-[52px] px-4 rounded-xl border border-[#D9DEE8] bg-[#FAFBFD] text-[15px] text-[#182033] placeholder:text-[#9AA3B4] focus:outline-none"
               />
             </div>
 
-            {/* Role */}
             {!isLogin && (
-              <div>
-                <label className="block text-sm font-semibold text-[#354052] mb-2">
-                  Role
-                </label>
+              <>
+                <div>
+                  <label className="block text-sm font-semibold text-[#354052] mb-2">
+                    Role
+                  </label>
 
-                <select
-                  value={role}
-                  onChange={(e) =>
-                    setRole(e.target.value)
-                  }
-                  className="login-input w-full h-[52px] px-4 rounded-xl border border-[#D9DEE8] bg-[#FAFBFD] text-[15px] text-[#182033] focus:outline-none"
-                >
-                  <option value="STUDENT">
-                    Student
-                  </option>
+                  <select
+                    value={role}
+                    onChange={(e) => setRole(e.target.value)}
+                    className="login-input w-full h-[52px] px-4 rounded-xl border border-[#D9DEE8] bg-[#FAFBFD] text-[15px] text-[#182033] focus:outline-none"
+                  >
+                    <option value="STUDENT">Student</option>
+                    <option value="FACULTY">Faculty</option>
+                  </select>
+                </div>
 
-                  <option value="FACULTY">
-                    Faculty
-                  </option>
-                </select>
-              </div>
+                <div>
+                  <label className="block text-sm font-semibold text-[#354052] mb-2">
+                    Department
+                  </label>
+
+                  <select
+                    value={department}
+                    onChange={(e) => setDepartment(e.target.value)}
+                    required
+                    className="login-input w-full h-[52px] px-4 rounded-xl border border-[#D9DEE8] bg-[#FAFBFD] text-[15px] text-[#182033] focus:outline-none"
+                  >
+                    <option value="">Select your department</option>
+
+                    {departments.map((item) => (
+                      <option key={item} value={item}>
+                        {item}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </>
             )}
 
-            {/* Error */}
             {error && (
               <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3">
                 <p className="text-sm text-red-600">
@@ -271,7 +278,6 @@ export default function Home() {
               </div>
             )}
 
-            {/* Submit button */}
             <button
               type="submit"
               disabled={loading}
@@ -286,9 +292,7 @@ export default function Home() {
 
           </form>
 
-          {/* Bottom separator */}
           <div className="mt-7 pt-6 border-t border-[#ECEEF3]">
-
             <p className="text-center text-sm text-[#7B8498]">
               {isLogin
                 ? "Don't have an account? "
@@ -302,23 +306,18 @@ export default function Home() {
                 }}
                 className="font-semibold text-[#4F46E5] hover:text-[#7C3AED]"
               >
-                {isLogin
-                  ? "Sign up"
-                  : "Log in"}
+                {isLogin ? "Sign up" : "Log in"}
               </button>
             </p>
-
           </div>
 
         </div>
 
-        {/* Footer */}
         <p className="text-center text-xs text-[#9AA3B4] mt-6">
           SmartReserve · Campus Resource Management Platform
         </p>
 
       </div>
-
     </main>
   );
 }

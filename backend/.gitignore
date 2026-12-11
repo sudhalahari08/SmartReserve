@@ -1,5 +1,25 @@
-node_modules
-# Keep environment variables out of version control
-.env
 
+# Node.js dependencies
+node_modules/
+
+# Next.js
+.next/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+venv/
+.venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Generated Prisma files
 /generated/prisma
+
+# Operating system files
+.DS_Store

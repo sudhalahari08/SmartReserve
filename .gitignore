@@ -1,3 +1,19 @@
+# Node.js
 node_modules/
-.env
+
+# Next.js
 .next/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Generated files
+.DS_Store
