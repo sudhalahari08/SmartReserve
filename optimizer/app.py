@@ -1,3 +1,4 @@
+
 from flask import Flask, request, jsonify
 from goal_programming import optimize
 
@@ -6,42 +7,70 @@ app = Flask(__name__)
 
 @app.route("/optimize", methods=["POST"])
 def run_optimizer():
-
     try:
+        data = request.get_json(silent=True)
 
-        data = request.get_json()
-
-        resources = data.get("resources", [])
-        requests = data.get("requests", [])
-
-        if not resources:
+        if not isinstance(data, dict):
             return jsonify({
-                "error": "Resources are required"
+                "status": "INVALID_INPUT",
+                "error": "A valid JSON object is required"
             }), 400
 
-        if not requests:
+        resources = data.get("resources")
+        requests = data.get("requests")
+
+        if not isinstance(resources, list) or not resources:
             return jsonify({
-                "error": "Booking requests are required"
+                "status": "INVALID_INPUT",
+                "error": "Resources must be a non-empty list"
             }), 400
 
-        result = optimize(
-            resources,
-            requests
-        )
+        if not isinstance(requests, list) or not requests:
+            return jsonify({
+                "status": "INVALID_INPUT",
+                "error": "Booking requests must be a non-empty list"
+            }), 400
 
-        return jsonify(result)
+        if not all(isinstance(resource, dict) for resource in resources):
+            return jsonify({
+                "status": "INVALID_INPUT",
+                "error": "Every resource must be a JSON object"
+            }), 400
 
-    except Exception as error:
+        if not all(isinstance(item, dict) for item in requests):
+            return jsonify({
+                "status": "INVALID_INPUT",
+                "error": "Every booking request must be a JSON object"
+            }), 400
 
-        print(error)
+        result = optimize(resources, requests)
 
+        if not isinstance(result, dict):
+            app.logger.error("Optimizer returned an invalid result")
+            return jsonify({
+                "status": "OPTIMIZATION_FAILED",
+                "error": "Optimizer returned an invalid response"
+            }), 500
+
+        status = result.get("status")
+
+        if status == "INVALID_INPUT":
+            return jsonify(result), 400
+
+        if status == "OPTIMIZATION_FAILED":
+            return jsonify(result), 500
+
+        return jsonify(result), 200
+
+    except Exception:
+        app.logger.exception("Optimizer execution failed")
         return jsonify({
-            "error": str(error)
+            "status": "OPTIMIZATION_FAILED",
+            "error": "An internal optimizer error occurred"
         }), 500
 
 
 if __name__ == "__main__":
-
     app.run(
         host="127.0.0.1",
         port=8000,

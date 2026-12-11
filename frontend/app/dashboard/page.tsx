@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -23,7 +24,12 @@ export default function Dashboard() {
       return;
     }
 
-    setUser(JSON.parse(storedUser));
+    try {
+      setUser(JSON.parse(storedUser));
+    } catch {
+      localStorage.removeItem("user");
+      router.push("/");
+    }
   }, [router]);
 
   function logout() {
@@ -35,7 +41,9 @@ export default function Dashboard() {
   if (!user) {
     return (
       <main className="min-h-screen bg-[#F4F7FB] flex items-center justify-center">
-        <p className="text-[#738097] text-sm">Loading dashboard...</p>
+        <p className="text-[#738097] text-sm">
+          Loading dashboard...
+        </p>
       </main>
     );
   }
@@ -50,10 +58,10 @@ export default function Dashboard() {
       accent: "from-[#2563EB] to-[#0EA5E9]",
     },
     {
-      title: "My bookings",
-      desc: "View and manage your reservations.",
-      action: "View bookings",
-      path: "/bookings",
+      title: "My Bookings",
+      desc: "View your bookings and track their approval status.",
+      action: "View my bookings",
+      path: "/my-bookings?view=mine",
       icon: "◫",
       accent: "from-[#7C3AED] to-[#A855F7]",
     },
@@ -67,14 +75,34 @@ export default function Dashboard() {
     },
   ];
 
+  const adminCards = [
+    {
+      title: "Manage Bookings",
+      desc: "Review, approve or reject booking requests across departments.",
+      action: "Manage requests",
+      path: "/my-bookings?view=manage",
+      icon: "✓",
+      accent: "from-[#EA580C] to-[#F59E0B]",
+    },
+  ];
+
+  const visibleCards =
+    user.role === "ADMIN"
+      ? [
+          ...cards.filter(
+            (card) => card.title !== "My Bookings"
+          ),
+          ...adminCards,
+        ]
+      : cards;
+
   return (
     <main className="min-h-screen bg-[#F4F7FB] relative overflow-hidden">
 
-      {/* Decorative background */}
       <div className="absolute -top-40 -right-32 w-[450px] h-[450px] bg-blue-100/60 rounded-full blur-3xl" />
+
       <div className="absolute bottom-[-220px] -left-40 w-[500px] h-[500px] bg-violet-100/50 rounded-full blur-3xl" />
 
-      {/* Navigation */}
       <nav className="relative z-10 bg-white/90 backdrop-blur-xl border-b border-[#E8ECF2]">
         <div className="max-w-7xl mx-auto px-6 lg:px-10 h-[72px] flex items-center justify-between">
 
@@ -122,10 +150,8 @@ export default function Dashboard() {
         </div>
       </nav>
 
-      {/* Main */}
       <section className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 py-10">
 
-        {/* Greeting */}
         <div className="max-w-3xl">
 
           <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-blue-700 text-xs font-semibold">
@@ -143,7 +169,6 @@ export default function Dashboard() {
 
         </div>
 
-        {/* Overview strip */}
         <div className="grid md:grid-cols-3 gap-4 mt-9">
 
           <div className="bg-white rounded-2xl border border-[#E7EBF2] p-5 shadow-sm">
@@ -190,24 +215,21 @@ export default function Dashboard() {
 
         </div>
 
-        {/* Main cards */}
         <div className="mt-10">
 
-          <div className="flex items-end justify-between">
-            <div>
-              <p className="text-xs uppercase tracking-[0.18em] text-[#8A94A6]">
-                Quick access
-              </p>
+          <div>
+            <p className="text-xs uppercase tracking-[0.18em] text-[#8A94A6]">
+              Quick access
+            </p>
 
-              <h3 className="text-2xl font-bold text-[#182033] mt-2">
-                Your workspace
-              </h3>
-            </div>
+            <h3 className="text-2xl font-bold text-[#182033] mt-2">
+              Your workspace
+            </h3>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-5 mt-5">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mt-5">
 
-            {cards.map((card) => (
+            {visibleCards.map((card) => (
               <button
                 key={card.title}
                 onClick={() => router.push(card.path)}
@@ -246,7 +268,6 @@ export default function Dashboard() {
           </div>
         </div>
 
-        {/* Footer information */}
         <div className="mt-10 bg-gradient-to-r from-[#EEF5FF] to-[#F6F0FF] border border-[#E0E8F7] rounded-3xl p-6">
 
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">

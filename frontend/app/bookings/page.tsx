@@ -10,8 +10,136 @@ interface Resource {
   roomNo: string | null;
   capacity: number | null;
   location: string | null;
-  features: string[];
+  projector: boolean;
+  systemCount: number;
+  cpu: string | null;
+  ac: boolean;
+  furniture: string | null;
+  whiteboard: boolean;
+  internet: boolean;
+  soundSystem: boolean;
 }
+
+
+function getFacilities(resource: Resource) {
+  const type = resource.type;
+
+  const computerResources = [
+    "LAB",
+    "COMPUTER_CENTRE",
+    "RESEARCH_LAB",
+    "WORKSHOP"
+  ];
+
+  const hallResources = [
+    "SEMINAR_HALL",
+    "AUDITORIUM",
+    "MEETING_ROOM",
+    "CONFERENCE_ROOM"
+  ];
+
+  const facilities: { label: string; value: string }[] = [];
+
+  if (computerResources.includes(type)) {
+    if (resource.projector)
+      facilities.push({ label: "Projector", value: "Available" });
+
+    if (resource.systemCount > 0)
+      facilities.push({
+        label: "Systems",
+        value: `${resource.systemCount} systems`
+      });
+
+    if (resource.cpu)
+      facilities.push({ label: "CPU", value: resource.cpu });
+
+    facilities.push({
+      label: "Air Conditioning",
+      value: resource.ac ? "Available" : "Not Available"
+    });
+
+    if (resource.furniture)
+      facilities.push({ label: "Furniture", value: resource.furniture });
+
+    facilities.push({
+      label: "Whiteboard",
+      value: resource.whiteboard ? "Available" : "Not Available"
+    });
+
+    facilities.push({
+      label: "Internet",
+      value: resource.internet ? "Available" : "Not Available"
+    });
+  } else if (hallResources.includes(type)) {
+    facilities.push(
+      {
+        label: "Projector",
+        value: resource.projector ? "Available" : "Not Available"
+      },
+      {
+        label: "Air Conditioning",
+        value: resource.ac ? "Available" : "Not Available"
+      }
+    );
+
+    if (resource.furniture)
+      facilities.push({ label: "Furniture", value: resource.furniture });
+
+    facilities.push(
+      {
+        label: "Whiteboard",
+        value: resource.whiteboard ? "Available" : "Not Available"
+      },
+      {
+        label: "Internet",
+        value: resource.internet ? "Available" : "Not Available"
+      },
+      {
+        label: "Sound System",
+        value: resource.soundSystem ? "Available" : "Not Available"
+      }
+    );
+  } else if (type === "CLASSROOM") {
+    facilities.push(
+      {
+        label: "Projector",
+        value: resource.projector ? "Available" : "Not Available"
+      },
+      {
+        label: "Air Conditioning",
+        value: resource.ac ? "Available" : "Not Available"
+      },
+      {
+        label: "Whiteboard",
+        value: resource.whiteboard ? "Available" : "Not Available"
+      },
+      {
+        label: "Internet",
+        value: resource.internet ? "Available" : "Not Available"
+      }
+    );
+
+    if (resource.furniture)
+      facilities.push({ label: "Furniture", value: resource.furniture });
+  } else if (type === "LIBRARY") {
+    facilities.push(
+      {
+        label: "Air Conditioning",
+        value: resource.ac ? "Available" : "Not Available"
+      },
+      {
+        label: "Internet",
+        value: resource.internet ? "Available" : "Not Available"
+      }
+    );
+
+    if (resource.furniture)
+      facilities.push({ label: "Furniture", value: resource.furniture });
+  }
+
+  return facilities;
+}
+
 
 interface Booking {
   id: string;
@@ -33,19 +161,46 @@ function formatType(type: string) {
     .replace(/\b\w/g, (char) => char.toUpperCase());
 }
 
+const APP_TIME_ZONE = "Asia/Kolkata";
+
 function formatDate(dateString: string) {
   return new Date(dateString).toLocaleDateString("en-IN", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
+    day: "2-digit", month: "short", year: "numeric",
+    timeZone: APP_TIME_ZONE,
   });
 }
 
 function formatTime(dateString: string) {
   return new Date(dateString).toLocaleTimeString("en-IN", {
-    hour: "2-digit",
-    minute: "2-digit",
+    hour: "2-digit", minute: "2-digit",
+    timeZone: APP_TIME_ZONE,
   });
+}
+
+function toLocalDateTimeIso(dateValue: string, timeValue: string) {
+  const [year, month, day] = dateValue.split("-").map(Number);
+  const [hour, minute] = timeValue.split(":").map(Number);
+  const calendarCheck = new Date(Date.UTC(year, month - 1, day));
+  if (
+    calendarCheck.getUTCFullYear() !== year ||
+    calendarCheck.getUTCMonth() !== month - 1 ||
+    calendarCheck.getUTCDate() !== day ||
+    !Number.isInteger(hour) || hour < 0 || hour > 23 ||
+    !Number.isInteger(minute) || minute < 0 || minute > 59
+  ) {
+    throw new Error("The selected date or time is invalid.");
+  }
+  // Booking form times are India Standard Time (UTC+05:30).
+  return new Date(Date.UTC(year, month - 1, day, hour - 5, minute - 30)).toISOString();
+}
+
+function normalizeAiDate(value: string) {
+  if (!value) return "";
+  const match = String(value).match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (match) return `${match[1]}-${match[2]}-${match[3]}`;
+  const parsed = new Date(value);
+  if (Number.isNaN(parsed.getTime())) return "";
+  return `${parsed.getFullYear()}-${String(parsed.getMonth() + 1).padStart(2, "0")}-${String(parsed.getDate()).padStart(2, "0")}`;
 }
 
 function getImportanceClass(importance: string) {
@@ -97,14 +252,23 @@ export default function BookingsPage() {
 const [error, setError] = useState("");
 
 const [alternatives, setAlternatives] = useState<any[]>([]);
+  const [aiRequestText, setAiRequestText] = useState("");
+  const [aiLoading, setAiLoading] = useState(false);
+  const [aiError, setAiError] = useState("");
+  const [aiSuccess, setAiSuccess] = useState("");
+  const [aiRequirements, setAiRequirements] = useState<any | null>(null);
+  const [matchingResources, setMatchingResources] = useState<Resource[]>([]);
+  const [matchingLoading, setMatchingLoading] = useState(false);
+  const [matchingError, setMatchingError] = useState("");
   const today = useMemo(() => {
-    const now = new Date();
-
-    const year = now.getFullYear();
-    const month = String(now.getMonth() + 1).padStart(2, "0");
-    const day = String(now.getDate()).padStart(2, "0");
-
-    return `${year}-${month}-${day}`;
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: APP_TIME_ZONE,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).formatToParts(new Date());
+    const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
+    return `${values.year}-${values.month}-${values.day}`;
   }, []);
 
   useEffect(() => {
@@ -128,14 +292,18 @@ const [alternatives, setAlternatives] = useState<any[]>([]);
         }
 
         const [resourceResponse, bookingResponse] = await Promise.all([
-          fetch(`${API_URL}/resources/${resourceId}`),
+    fetch(`${API_URL}/resources/${resourceId}`, {
+        headers: {
+            Authorization: `Bearer ${token}`
+        }
+    }),
 
-          fetch(`${API_URL}/bookings/my`, {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-          }),
-        ]);
+    fetch(`${API_URL}/bookings/my`, {
+        headers: {
+            Authorization: `Bearer ${token}`
+        }
+    }),
+]);
 
         if (!resourceResponse.ok) {
           throw new Error("Resource not found.");
@@ -176,8 +344,7 @@ const [alternatives, setAlternatives] = useState<any[]>([]);
     date &&
     startTime &&
     endTime
-      ? new Date(`${date}T${startTime}`) <
-        new Date(`${date}T${endTime}`)
+      ? startTime < endTime
       : false;
 
   const capacityIsValid =
@@ -193,6 +360,161 @@ const [alternatives, setAlternatives] = useState<any[]>([]);
     purpose.trim().length > 0 &&
     timeIsValid &&
     capacityIsValid;
+
+  async function handleUnderstandRequest() {
+    setAiError("");
+    setAiSuccess("");
+    setAiRequirements(null);
+    setMatchingResources([]);
+    setMatchingError("");
+
+    if (!aiRequestText.trim()) {
+      setAiError("Please describe what you need for your booking.");
+      return;
+    }
+
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      window.location.href = "/";
+      return;
+    }
+
+    try {
+      setAiLoading(true);
+
+      const response = await fetch(`${API_URL}/ai/understand`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ requestText: aiRequestText.trim() }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(
+          data.message || data.error || "AI could not understand this request."
+        );
+      }
+
+      const requirements = data.requirements || {};
+      setAiRequirements(requirements);
+
+      if (requirements.date) {
+        const normalizedDate = normalizeAiDate(requirements.date);
+        if (normalizedDate) setDate(normalizedDate);
+      }
+      if (requirements.startTime) setStartTime(requirements.startTime);
+      if (requirements.endTime) setEndTime(requirements.endTime);
+      if (requirements.attendees != null) {
+        setAttendees(String(requirements.attendees));
+      }
+      if (requirements.purpose) setPurpose(requirements.purpose);
+      if (requirements.importance) setImportance(requirements.importance);
+
+      const needs: string[] = [];
+
+      if (requirements.clarificationQuestion) {
+        needs.push(requirements.clarificationQuestion);
+      } else {
+        if (!requirements.startTime || !requirements.endTime) {
+          needs.push("Please choose exact start and end times.");
+        }
+
+        if (!requirements.purpose) {
+          needs.push("Please enter the booking purpose.");
+        }
+      }
+
+      setAiSuccess(
+        needs.length
+          ? `Requirements extracted. ${needs.join(" ")}`
+          : "Requirements extracted. Review the filled details before submitting."
+      );
+
+      setMatchingLoading(true);
+
+      try {
+        const matchResponse = await fetch(`${API_URL}/resources/match`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            resourceType: requirements.resourceType || null,
+            attendees: requirements.attendees ?? undefined,
+            facilities: Array.isArray(requirements.facilities)
+              ? requirements.facilities
+              : [],
+            preferences: Array.isArray(requirements.preferences)
+              ? requirements.preferences
+              : [],
+            negotiableConstraints: Array.isArray(requirements.negotiableConstraints)
+              ? requirements.negotiableConstraints
+              : [],
+          }),
+        });
+
+        const matchData = await matchResponse.json();
+
+        if (!matchResponse.ok || !matchData.success) {
+          throw new Error(
+            matchData.error || "Unable to find matching resources."
+          );
+        }
+
+        setMatchingResources(matchData.resources || []);
+
+        if (!matchData.resources?.length) {
+          setMatchingError(
+            "No resources match all the extracted requirements. You can adjust the request or choose another resource."
+          );
+        }
+      } catch (matchErr: any) {
+        console.error("Resource matching error:", matchErr);
+        setMatchingError(
+          matchErr.message || "Unable to find matching resources."
+        );
+      } finally {
+        setMatchingLoading(false);
+      }
+    } catch (err: any) {
+      console.error("AI booking request error:", err);
+      setAiError(
+        err.message || "Unable to understand the booking request."
+      );
+    } finally {
+      setAiLoading(false);
+    }
+  }
+
+  async function selectAlternative(alternative: any) {
+    try {
+      const token = localStorage.getItem("token");
+      if (!token) {
+        window.location.href = "/";
+        return;
+      }
+      const response = await fetch(
+        `${API_URL}/resources/${encodeURIComponent(alternative.resource_id)}`,
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error || "Unable to select the recommended resource.");
+      }
+      setResource(data);
+      setAlternatives([]);
+      setError("");
+      setMessage(`${alternative.resource_name} selected. Review your booking details and confirm.`);
+    } catch (selectionError: any) {
+      setError(selectionError.message || "Unable to select this resource.");
+    }
+  }
 
   async function handleBooking(e: React.FormEvent) {
     e.preventDefault();
@@ -221,8 +543,15 @@ setAlternatives([]);
       return;
     }
 
-    const startDateTime = `${date}T${startTime}`;
-    const endDateTime = `${date}T${endTime}`;
+    let startDateTime: string;
+    let endDateTime: string;
+    try {
+      startDateTime = toLocalDateTimeIso(date, startTime);
+      endDateTime = toLocalDateTimeIso(date, endTime);
+    } catch (dateError: any) {
+      setError(dateError.message || "Please select a valid date and time.");
+      return;
+    }
 
     if (new Date(startDateTime) >= new Date(endDateTime)) {
       setError("End time must be after start time.");
@@ -260,6 +589,7 @@ setAlternatives([]);
           attendees: attendeeCount,
           purpose: purpose.trim(),
           importance,
+          goalRequirements: aiRequirements || {},
         }),
       });
 
@@ -531,32 +861,36 @@ if (!response.ok) {
               </div>
 
               {/* Facilities */}
-              <div className="mt-7">
+{/* Facilities */}
+<div className="mt-7">
+  <p className="text-xs font-semibold uppercase tracking-wider text-[#8994A7]">
+    Available Facilities
+  </p>
 
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#8994A7]">
-                  Facilities
-                </p>
+  <div className="grid grid-cols-2 gap-2 mt-3">
+    {resource && getFacilities(resource).length > 0 ? (
+      getFacilities(resource).map((facility) => (
+        <div
+          key={facility.label}
+          className="bg-[#F7F9FC] border border-[#E8ECF2] rounded-xl p-3"
+        >
+          <p className="text-[11px] text-[#8994A7]">
+            {facility.label}
+          </p>
 
-                <div className="flex flex-wrap gap-2 mt-3">
+          <p className="text-sm font-semibold text-[#263247] mt-1">
+            {facility.value}
+          </p>
+        </div>
+      ))
+    ) : (
+      <p className="col-span-2 text-sm text-[#8B96A8]">
+        Facility details not available for this resource.
+      </p>
+    )}
+  </div>
+</div>
 
-                  {resource?.features?.length ? (
-                    resource.features.map((feature, index) => (
-                      <span
-                        key={`${feature}-${index}`}
-                        className="px-3 py-1.5 rounded-lg bg-blue-50 border border-blue-100 text-blue-700 text-xs"
-                      >
-                        {feature}
-                      </span>
-                    ))
-                  ) : (
-                    <span className="text-sm text-[#8B96A8]">
-                      No facilities listed
-                    </span>
-                  )}
-
-                </div>
-
-              </div>
 
             </div>
 
@@ -679,6 +1013,149 @@ if (!response.ok) {
                 ↗
               </div>
 
+            </div>
+
+            <div className="mt-8 rounded-2xl border border-indigo-100 bg-indigo-50/60 p-5">
+              <h4 className="text-sm font-bold text-[#253047]">✦ Smart AI booking assistant</h4>
+              <p className="mt-1 text-xs text-[#718096]">
+                Describe your requirements naturally. AI will fill in the booking details.
+              </p>
+              <textarea
+                value={aiRequestText}
+                onChange={(e) => setAiRequestText(e.target.value)}
+                rows={3}
+                placeholder="I need a seminar hall for 60 students tomorrow afternoon with a projector."
+                className="mt-4 w-full rounded-xl border border-[#DCE2EA] bg-white px-4 py-3 text-sm text-[#1C273B] focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+              />
+              <button
+                type="button"
+                onClick={handleUnderstandRequest}
+                disabled={aiLoading || !aiRequestText.trim()}
+                className="mt-3 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+              >
+                {aiLoading ? "Understanding request..." : "Understand with AI"}
+              </button>
+              {aiError && <p className="mt-3 rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700">{aiError}</p>}
+              {aiSuccess && <p className="mt-3 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700">{aiSuccess}</p>}
+              {aiRequirements && (
+                <div className="mt-4 rounded-xl border border-indigo-100 bg-white p-4">
+                  <p className="text-xs font-bold uppercase tracking-wider text-indigo-600">AI understood</p>
+                  {aiRequirements.goal && (
+                    <div className="mt-3 rounded-lg bg-indigo-50 border border-indigo-100 p-3">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-indigo-600">User's goal</p>
+                      <p className="mt-1 text-sm font-semibold text-slate-800">{aiRequirements.goal}</p>
+                    </div>
+                  )}
+
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {aiRequirements.resourceType && <span className="rounded-lg bg-slate-50 px-3 py-1.5 text-xs">Resource: {aiRequirements.resourceType}</span>}
+                    {aiRequirements.attendees != null && <span className="rounded-lg bg-slate-50 px-3 py-1.5 text-xs">Attendees: {aiRequirements.attendees}</span>}
+                    {aiRequirements.date && <span className="rounded-lg bg-slate-50 px-3 py-1.5 text-xs">Date: {aiRequirements.date}</span>}
+                    {aiRequirements.startTime && <span className="rounded-lg bg-slate-50 px-3 py-1.5 text-xs">Start: {aiRequirements.startTime}</span>}
+                    {aiRequirements.endTime && <span className="rounded-lg bg-slate-50 px-3 py-1.5 text-xs">End: {aiRequirements.endTime}</span>}
+                    {aiRequirements.timePreference && <span className="rounded-lg bg-slate-50 px-3 py-1.5 text-xs">Time preference: {aiRequirements.timePreference}</span>}
+                    {aiRequirements.importance && <span className="rounded-lg bg-slate-50 px-3 py-1.5 text-xs">Importance: {aiRequirements.importance}</span>}
+                    {Array.isArray(aiRequirements.facilities) && aiRequirements.facilities.map((facility: string) => (
+                      <span key={facility} className="rounded-lg bg-slate-50 px-3 py-1.5 text-xs">Facility: {facility}</span>
+                    ))}
+                  </div>
+
+                  {[
+                    { title: "Hard constraints", values: aiRequirements.hardConstraints, style: "border-rose-100 bg-rose-50 text-rose-800" },
+                    { title: "Preferences", values: aiRequirements.preferences, style: "border-blue-100 bg-blue-50 text-blue-800" },
+                    { title: "Negotiable constraints", values: aiRequirements.negotiableConstraints, style: "border-amber-100 bg-amber-50 text-amber-800" },
+                    { title: "Success criteria", values: aiRequirements.successCriteria, style: "border-emerald-100 bg-emerald-50 text-emerald-800" }
+                  ].map((section) => (
+                    Array.isArray(section.values) && section.values.length > 0 && (
+                      <div key={section.title} className={`mt-3 rounded-lg border p-3 ${section.style}`}>
+                        <p className="text-[10px] font-bold uppercase tracking-wider">{section.title}</p>
+                        <ul className="mt-2 list-disc pl-5 space-y-1 text-xs">
+                          {section.values.map((value: string, index: number) => (
+                            <li key={`${section.title}-${index}`}>{value}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    )
+                  ))}
+
+                  {aiRequirements.clarificationQuestion && (
+                    <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800">
+                      {aiRequirements.clarificationQuestion}
+                    </p>
+                  )}
+
+                  <p className="mt-3 text-xs text-[#718096]">
+                    Review the extracted goal and constraints. AI does not submit the booking automatically.
+                  </p>
+                </div>
+              )}
+
+              {matchingLoading && (
+                <p className="mt-4 text-sm text-indigo-600">
+                  Finding suitable resources...
+                </p>
+              )}
+
+              {matchingError && (
+                <p className="mt-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-700">
+                  {matchingError}
+                </p>
+              )}
+
+              {!matchingLoading && matchingResources.length > 0 && (
+                <div className="mt-4 rounded-xl border border-emerald-100 bg-white p-4">
+                  <h4 className="text-sm font-bold text-emerald-700">
+                    Recommended Resources ({matchingResources.length})
+                  </h4>
+
+                  <div className="mt-3 space-y-3">
+                    {matchingResources.map((item) => {
+                      const selected = resource?.id === item.id;
+
+                      return (
+                        <div
+                          key={item.id}
+                          className={`flex items-center justify-between gap-3 rounded-xl border p-3 ${
+                            selected
+                              ? "border-indigo-300 bg-indigo-50"
+                              : "border-slate-200 bg-white"
+                          }`}
+                        >
+                          <div className="min-w-0">
+                            <p className="text-sm font-semibold text-slate-800">
+                              {item.name}
+                            </p>
+                            <p className="mt-1 text-xs text-slate-500">
+                              {formatType(item.type)} · Capacity:{" "}
+                              {item.capacity ?? "Not specified"}
+                            </p>
+                            <p className="mt-1 text-xs text-slate-500">
+                              Projector: {item.projector ? "Available" : "Not available"}
+                            </p>
+                          </div>
+
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setResource(item);
+                              setError("");
+                              setMessage("");
+                              setAlternatives([]);
+                            }}
+                            className={`shrink-0 rounded-lg px-3 py-2 text-xs font-semibold transition ${
+                              selected
+                                ? "border border-indigo-200 bg-white text-indigo-700"
+                                : "bg-indigo-600 text-white hover:bg-indigo-700"
+                            }`}
+                          >
+                            {selected ? "Selected" : "Select"}
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
             </div>
 
             <form
@@ -960,18 +1437,27 @@ if (!response.ok) {
 
               <p className="text-xs text-[#7B8799] mt-1">
                 <span className="font-semibold text-indigo-600">
-  Recommended by Goal Programming
-</span>
+                  Recommended by Goal Programming
+                </span>
+                <span className="ml-2">
+                  Suitability: {Number(alternative.suitability ?? 0).toFixed(1)}%
+                </span>
               </p>
+              {Array.isArray(alternative.relaxed_constraints) &&
+                alternative.relaxed_constraints.length > 0 && (
+                  <p className="text-xs text-amber-700 mt-2">
+                    Relaxed preferences: {alternative.relaxed_constraints.join(", ")}
+                  </p>
+                )}
+              {alternative.reason && (
+                <p className="text-xs text-slate-500 mt-1">{alternative.reason}</p>
+              )}
 
             </div>
 
             <button
               type="button"
-              onClick={() =>
-                (window.location.href =
-                  `/bookings?resourceId=${alternative.resource_id}`)
-              }
+              onClick={() => selectAlternative(alternative)}
               className="shrink-0 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition"
             >
               Select Resource
@@ -983,9 +1469,10 @@ if (!response.ok) {
 
             <span className="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 text-[11px]">
               {alternative.start
-                ? new Date(alternative.start).toLocaleTimeString([], {
+                ? new Date(alternative.start).toLocaleTimeString("en-IN", {
                     hour: "2-digit",
                     minute: "2-digit",
+                    timeZone: APP_TIME_ZONE,
                   })
                 : ""}
             </span>
@@ -996,9 +1483,10 @@ if (!response.ok) {
 
             <span className="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 text-[11px]">
               {alternative.end
-                ? new Date(alternative.end).toLocaleTimeString([], {
+                ? new Date(alternative.end).toLocaleTimeString("en-IN", {
                     hour: "2-digit",
                     minute: "2-digit",
+                    timeZone: APP_TIME_ZONE,
                   })
                 : ""}
             </span>
